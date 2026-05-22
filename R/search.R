@@ -56,7 +56,7 @@ bfs_parent <- function(root, mode = 'out', unreachable = FALSE) {
   graph <- .G()
   root <- as_node_ind(root, graph)
   ind <- bfs(graph = graph, root = root, mode = mode, unreachable = unreachable,
-      order = TRUE, father = TRUE)$father
+      order = TRUE, parent = TRUE)$parent
   as.integer(ind)[focus_ind(graph, 'nodes')]
 }
 #' @describeIn search_graph Get the node that was visited before each node in a breath first search
@@ -125,7 +125,7 @@ dfs_parent <- function(root, mode = 'out', unreachable = FALSE) {
   graph <- .G()
   root <- as_node_ind(root, graph)
   ind <- dfs(graph = graph, root = root, mode = mode, unreachable = unreachable,
-             order = TRUE, father = TRUE)$father
+             order = TRUE, parent = TRUE)$parent
   as.integer(ind)[focus_ind(graph, 'nodes')]
 }
 #' @describeIn search_graph Get the number of nodes between the root and each node in a depth first search

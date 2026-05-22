@@ -217,7 +217,7 @@ to_shortest_path <- function(graph, from, to, mode = 'out', weights = NULL) {
 to_bfs_tree <- function(graph, root, mode = 'out', unreachable = FALSE) {
   root <- eval_tidy(enquo(root), as_tibble(graph, 'nodes'))
   root <- as_node_ind(root, graph)
-  search <- bfs(graph, root, mode = mode, unreachable = unreachable, father = TRUE)
+  search <- bfs(graph, root, mode = mode, unreachable = unreachable, parent = TRUE)
   bfs_graph <- search_to_graph(graph, search)
   list(
     bfs = bfs_graph
@@ -230,7 +230,7 @@ to_bfs_tree <- function(graph, root, mode = 'out', unreachable = FALSE) {
 to_dfs_tree <- function(graph, root, mode = 'out', unreachable = FALSE) {
   root <- eval_tidy(enquo(root), as_tibble(graph, 'nodes'))
   root <- as_node_ind(root, graph)
-  search <- dfs(graph, root, mode = mode, unreachable = unreachable, father = TRUE)
+  search <- dfs(graph, root, mode = mode, unreachable = unreachable, parent = TRUE)
   dfs_graph <- search_to_graph(graph, search)
   list(
     dfs = dfs_graph
@@ -340,7 +340,7 @@ to_hierarchical_clusters <- function(graph, method = 'walktrap', weights = NULL,
 
 search_to_graph <- function(graph, search) {
   nodes <- as_tibble(graph, active = 'nodes')
-  edges <- tibble(from = search$father, to = seq_len(nrow(nodes)))
+  edges <- tibble(from = search$parent, to = seq_len(nrow(nodes)))
   edges <- edges[!is.na(edges$from), , drop = FALSE]
   tbl_graph(nodes, edges)
 }

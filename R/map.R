@@ -421,13 +421,13 @@ map_local_dbl <- function(order = 1, mode = 'all', mindist = 0, .f, ...) {
 #' @importFrom tibble tibble
 bfs_df <- function(graph, root, mode, unreachable) {
   search <- bfs(graph = graph, root = root, mode = mode, unreachable = unreachable,
-                order = TRUE, rank = TRUE, father = TRUE, pred = TRUE,
+                order = TRUE, rank = TRUE, parent = TRUE, pred = TRUE,
                 succ = TRUE, dist = TRUE)
   nodes <- seq_along(search$order)
   tibble(
     node = nodes,
     rank = as.integer(search$rank),
-    parent = as.integer(search$father),
+    parent = as.integer(search$parent),
     before = as.integer(search$pred),
     after = as.integer(search$succ),
     dist = as.integer(search$dist),
@@ -438,13 +438,13 @@ bfs_df <- function(graph, root, mode, unreachable) {
 #' @importFrom tibble tibble
 dfs_df <- function(graph, root, mode, unreachable) {
   search <- dfs(graph = graph, root = root, mode = mode, unreachable = unreachable,
-                order = TRUE, order.out = TRUE, father = TRUE, dist = TRUE)
+                order = TRUE, order.out = TRUE, parent = TRUE, dist = TRUE)
   nodes <- seq_along(search$order)
   tibble(
     node = nodes,
     rank = match(nodes, as.integer(search$order)),
     rank_out = match(nodes, as.integer(search$order.out)),
-    parent = as.integer(search$father),
+    parent = as.integer(search$parent),
     dist = as.integer(search$dist),
     result = rep(list(NULL), length(nodes))
   )
